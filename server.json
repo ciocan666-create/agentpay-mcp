@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "payment": "0.002 USDC per query, paid by the calling agent via x402 (Solana or Base USDC). This MCP server holds no wallet and never pays.",
+      "status": "All four endpoints live since 2026-12-12 13:40 CET (crypto, stocks, memecoin, fear-greed)",
+      "upstream": "https://agentpay-x402-solana.onrender.com"
+    }
+  },
+  "description": "Live crypto, stock and memecoin prices via x402 micropayments (0.002 USDC/query).",
+  "name": "io.github.ciocan666-create/agentpay-markets-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "AgentPay API base URL (default: https://agentpay-x402-solana.onrender.com)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false,
+          "name": "AGENTPAY_BASE_URL"
+        }
+      ],
+      "identifier": "agentpay-markets-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/ciocan666-create/agentpay-mcp"
+  },
+  "version": "0.1.0"
+}
