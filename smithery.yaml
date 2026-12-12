@@ -1,0 +1,25 @@
+# Smithery manifest — https://smithery.ai/docs
+# Place in the repository root. Smithery reads this to know how to run
+# the server and which settings to offer at install time.
+#
+# This server needs NO API key and NO secret: it is a free wrapper around
+# the paid AgentPay x402 API. Payment is made per query by the CALLING
+# agent from its own wallet (see README.md "Payment model").
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        description: "AgentPay API base URL (default: https://agentpay-x402-solana.onrender.com)"
+        default: "https://agentpay-x402-solana.onrender.com"
+  commandFunction: |
+    (config) => ({
+      command: "python3",
+      args: ["server.py"],
+      env: {
+        AGENTPAY_BASE_URL: config.baseUrl || "https://agentpay-x402-solana.onrender.com"
+      }
+    })
